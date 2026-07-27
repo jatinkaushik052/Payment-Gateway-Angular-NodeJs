@@ -1,0 +1,20 @@
+<div class="checkout-card">
+  <h2>Checkout</h2>
+
+  <label for="amount">Amount (INR)</label>
+  <input id="amount" type="number" [(ngModel)]="amount" min="1" />
+
+  <button (click)="payNow()" [disabled]="isProcessing()">
+    {{ isProcessing() ? 'Processing...' : 'Pay Now' }}
+  </button>
+
+  @if (paymentStatus() === 'verifying') {
+    <p class="status status--pending">Verifying your payment...</p>
+  }
+  @if (paymentStatus() === 'success') {
+    <p class="status status--success">Payment verified successfully!</p>
+  }
+  @if (paymentStatus() === 'failed') {
+    <p class="status status--failed">Payment verification failed. Please contact support.</p>
+  }
+</div>
